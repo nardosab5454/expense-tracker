@@ -1,9 +1,12 @@
 
 import streamlit as st
 
-# -----------------------------------
+from pages.transactions import show_transactions
+
+
+# ---------------------------------------
 # Application configuration
-# -----------------------------------
+# ---------------------------------------
 
 st.set_page_config(
     page_title="Smart Expense Tracker",
@@ -11,76 +14,75 @@ st.set_page_config(
     layout="wide"
 )
 
-# -----------------------------------
-# Application title
-# -----------------------------------
 
-st.title("💰 Smart Expense Tracker")
+# ---------------------------------------
+# Sidebar navigation
+# ---------------------------------------
 
-st.subheader("Manage your money. Understand your spending.")
+st.sidebar.title("💰 Expense Tracker")
 
-st.divider()
+st.sidebar.caption("Personal Finance Management")
 
-# -----------------------------------
-# Welcome section
-# -----------------------------------
-
-st.header("Welcome!")
-
-st.write(
-    """
-    Your personal expense management application.
-
-    This application will help you:
-
-    - Record your daily expenses.
-    - Organize transactions by category.
-    - Monitor your spending habits.
-    - Analyze your financial activities.
-    - Manage your monthly budgets.
-    - Understand future spending patterns.
-    """
+selected_page = st.sidebar.radio(
+    "Navigation",
+    [
+        "Dashboard",
+        "Transactions",
+        "Analytics",
+        "Budgets"
+    ]
 )
 
-# -----------------------------------
-# Initial dashboard layout
-# -----------------------------------
 
-st.subheader("Your Financial Overview")
+# ---------------------------------------
+# Main application pages
+# ---------------------------------------
 
-col1, col2, col3 = st.columns(3)
+if selected_page == "Dashboard":
 
-with col1:
-    st.metric(
-        label="Total Expenses",
-        value="Not available yet"
+    st.title("💰 Smart Expense Tracker")
+
+    st.subheader("Welcome to your financial dashboard!")
+
+    st.info(
+        "The interactive dashboard will be developed in Phase 4."
     )
 
-with col2:
-    st.metric(
-        label="Monthly Expenses",
-        value="Not available yet"
+    st.write(
+        "Select Transactions from the sidebar "
+        "to manage your expenses."
     )
 
-with col3:
-    st.metric(
-        label="Monthly Budget",
-        value="Not configured"
+
+elif selected_page == "Transactions":
+
+    show_transactions()
+
+
+elif selected_page == "Analytics":
+
+    st.title("📊 Analytics")
+
+    st.info(
+        "Financial analytics will be implemented in Phase 5."
     )
 
-st.divider()
 
-# -----------------------------------
-# Application status
-# -----------------------------------
+elif selected_page == "Budgets":
 
-st.success(
-    "Smart Expense Tracker has started successfully!"
+    st.title("🎯 Budget Management")
+
+    st.info(
+        "Budget management will be implemented in Phase 7."
+    )
+
+
+# ---------------------------------------
+# Application footer
+# ---------------------------------------
+
+st.sidebar.divider()
+
+st.sidebar.caption(
+    "Smart Expense Tracker | Version 0.3.0"
 )
-
-st.info(
-    "Expense recording and financial analytics "
-    "will be implemented in the upcoming phases."
-)
-
-st.caption("Smart Expense Tracker | Version 0.1.0")
