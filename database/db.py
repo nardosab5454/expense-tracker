@@ -7,10 +7,8 @@ from pathlib import Path
 # Database configuration
 # ---------------------------------------
 
-# Find the main project directory.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Database file location.
 DB_PATH = BASE_DIR / "expenses.db"
 
 
@@ -25,10 +23,8 @@ def get_connection(db_path=DB_PATH):
 
     connection = sqlite3.connect(db_path)
 
-    # Return rows that can be accessed by column name.
     connection.row_factory = sqlite3.Row
 
-    # Enable foreign key validation.
     connection.execute("PRAGMA foreign_keys = ON")
 
     return connection
@@ -40,9 +36,10 @@ def get_connection(db_path=DB_PATH):
 
 def create_tables(connection):
     """
-    Create categories and expenses tables.
+    Create categories, expenses, and budgets tables.
     """
 
+    # Categories table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS categories (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -52,23 +49,16 @@ def create_tables(connection):
         )
     """)
 
+    # Expenses table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS expenses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-
             title TEXT NOT NULL,
-
-            amount REAL NOT NULL
-                CHECK (amount > 0),
-
+            amount REAL NOT NULL CHECK (amount > 0),
             category_id INTEGER NOT NULL,
-
             expense_date TEXT NOT NULL,
-
             description TEXT,
-
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
             updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
             FOREIGN KEY (category_id)
@@ -77,7 +67,25 @@ def create_tables(connection):
         )
     """)
 
-    # Indexes improve common database searches.
+    # Budgets table
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS budgets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            category_id INTEGER NOT NULL,
+            amount REAL NOT NULL CHECK (amount > 0),
+            month TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY (category_id)
+                REFERENCES categories(id)
+                ON DELETE RESTRICT,
+
+            UNIQUE(category_id, month)
+        )
+    """)
+
+    # Indexes for faster expense searches
     connection.execute("""
         CREATE INDEX IF NOT EXISTS idx_expenses_date
         ON expenses(expense_date)

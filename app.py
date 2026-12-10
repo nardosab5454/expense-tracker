@@ -1,8 +1,12 @@
-
+from pages.analytics import show_analytics
 import streamlit as st
 
+from pages.dashboard import show_dashboard
 from pages.transactions import show_transactions
-
+from pages.budgets import show_budgets
+from database.db import initialize_database
+from pages.insights import show_insights
+from pages.predictions import show_predictions
 
 # ---------------------------------------
 # Application configuration
@@ -14,6 +18,7 @@ st.set_page_config(
     layout="wide"
 )
 
+initialize_database()
 
 # ---------------------------------------
 # Sidebar navigation
@@ -29,7 +34,9 @@ selected_page = st.sidebar.radio(
         "Dashboard",
         "Transactions",
         "Analytics",
-        "Budgets"
+        "Budgets",
+        "Insights"
+        "Predictions"
     ]
 )
 
@@ -40,18 +47,7 @@ selected_page = st.sidebar.radio(
 
 if selected_page == "Dashboard":
 
-    st.title("💰 Smart Expense Tracker")
-
-    st.subheader("Welcome to your financial dashboard!")
-
-    st.info(
-        "The interactive dashboard will be developed in Phase 4."
-    )
-
-    st.write(
-        "Select Transactions from the sidebar "
-        "to manage your expenses."
-    )
+    show_dashboard()
 
 
 elif selected_page == "Transactions":
@@ -64,25 +60,26 @@ elif selected_page == "Analytics":
     st.title("📊 Analytics")
 
     st.info(
-        "Financial analytics will be implemented in Phase 5."
+        "Detailed financial analytics will be "
+        "implemented in Phase 5."
     )
 
 
 elif selected_page == "Budgets":
+    show_budgets()
 
-    st.title("🎯 Budget Management")
-
-    st.info(
-        "Budget management will be implemented in Phase 7."
-    )
+elif selected_page == "Insights":
+    show_insights()
+elif selected_page == "Predictions":
+    show_predictions()    
 
 
 # ---------------------------------------
-# Application footer
+# Sidebar footer
 # ---------------------------------------
 
 st.sidebar.divider()
 
 st.sidebar.caption(
-    "Smart Expense Tracker | Version 0.3.0"
+    "Smart Expense Tracker | Version 0.4.0"
 )
